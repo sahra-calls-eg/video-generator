@@ -243,9 +243,12 @@ def worker():
             if msg.startswith("QUOTA"):
                 upd(jid, status="waiting_gpu", error="الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع")
                 save_state()
-                time.sleep(600)
-                upd(jid, status="queued", error=None)
-                Q.put(jid)
+
+                def retry_later(j=jid):
+                    upd(j, status="queued", error=None)
+                    Q.put(j)
+
+                threading.Timer(300, retry_later).start()
             else:
                 upd(jid, status="error", error=msg[:300])
                 save_state()

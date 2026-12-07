@@ -13,6 +13,20 @@
    "file": "/files/be055a5b.mp4",
    "error": null,
    "seconds": 25.7
+  },
+  {
+   "id": "b9488666",
+   "prompt": "Her hand holding the spoon spreads the thick pure white cream over one very thin golden cake layer, the spoon moving steadily in a circle as the cream spreads and smooths outward, her face partly visible. Locked static camera, no zoom, no camera movement, photorealistic, vertical 9:16.",
+   "image": "/opt/render/project/src/inputs/7fabe5b2.png",
+   "duration": 5.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "queued",
+   "created": "2026-12-07 17:53:51",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

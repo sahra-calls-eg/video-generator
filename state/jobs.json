@@ -22,10 +22,10 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "waiting_gpu",
+   "status": "error",
    "created": "2026-12-07 17:53:51",
    "file": null,
-   "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
+   "error": "You have exceeded your free ZeroGPU quota (105s requested vs. 50s left). Try again in 18:58:09. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU",
    "seconds": null
   },
   {

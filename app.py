@@ -32,6 +32,11 @@ os.makedirs(IN, exist_ok=True)
 
 HF_TOKEN = os.environ.get("HF_TOKEN", "").strip()
 PASSCODE = os.environ.get("PASSCODE", "").strip()
+GH_TOKEN = os.environ.get("GH_TOKEN", "").strip()
+GH_REPO = os.environ.get("GH_REPO", "").strip()
+GH_BRANCH = os.environ.get("GH_BRANCH", "main").strip()
+STATE_PATH = "state/jobs.json"
+CLIP_DIR = "state/clips"
 
 SPACES = ["AlekseyCalvin/FastWan2.2_5B_TI2V", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"]
 IMAGE_SPACE = "black-forest-labs/FLUX.1-schnell"
@@ -49,6 +54,84 @@ LOCK = threading.Lock()
 Q = queue.Queue()
 
 
+
+def gh_get(path):
+    """يرجّع (bytes, sha) من الريبو أو (None, None)."""
+    if not (GH_TOKEN and GH_REPO):
+        return None, None
+    import urllib.request
+    url = f"https://api.github.com/repos/{GH_REPO}/contents/{path}?ref={GH_BRANCH}"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {GH_TOKEN}",
+                                              "Accept": "application/vnd.github+json",
+                                              "User-Agent": "video-generator"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read())
+        import base64
+        return base64.b64decode(d.get("content", "")), d.get("sha")
+    except Exception:
+        return None, None
+
+
+def gh_put(path, data, message):
+    if not (GH_TOKEN and GH_REPO):
+        return False
+    import base64, urllib.request
+    _, sha = gh_get(path)
+    url = f"https://api.github.com/repos/{GH_REPO}/contents/{path}"
+    body = {"message": message, "branch": GH_BRANCH,
+            "content": base64.b64encode(data).decode()}
+    if sha:
+        body["sha"] = sha
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="PUT",
+                                 headers={"Authorization": f"Bearer {GH_TOKEN}",
+                                          "Accept": "application/vnd.github+json",
+                                          "Content-Type": "application/json",
+                                          "User-Agent": "video-generator"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return 200 <= r.status < 300
+    except Exception as e:
+        print("gh_put failed:", str(e)[:120], flush=True)
+        return False
+
+
+def load_state():
+    raw, _ = gh_get(STATE_PATH)
+    if not raw:
+        return
+    try:
+        data = json.loads(raw)
+    except Exception:
+        return
+    with LOCK:
+        for j in data.get("jobs", []):
+            if j.get("id"):
+                JOBS[j["id"]] = j
+                ORDER.append(j["id"])
+    for jid in list(ORDER):
+        j = JOBS.get(jid) or {}
+        if j.get("status") in ("queued", "running", "submitted", "waiting_gpu"):
+            upd(jid, status="queued")
+            Q.put(jid)
+
+
+def save_state():
+    with LOCK:
+        data = {"jobs": [JOBS[i] for i in ORDER][-200:]}
+    gh_put(STATE_PATH, json.dumps(data, ensure_ascii=False, indent=1).encode(),
+           f"jobs state {time.strftime('%Y-%m-%d %H:%M:%S')}")
+
+
+def save_clip(jid, path):
+    if not (GH_TOKEN and GH_REPO) or not os.path.exists(path):
+        return
+    with open(path, "rb") as f:
+        data = f.read()
+    if len(data) < 40 * 1024 * 1024:
+        gh_put(f"{CLIP_DIR}/{jid}.mp4", data, f"clip {jid}")
+
+
 def new_job(prompt, image_path, duration, size):
     jid = uuid.uuid4().hex[:8]
     w, h, label = SIZES.get(size, SIZES["portrait"])
@@ -61,6 +144,7 @@ def new_job(prompt, image_path, duration, size):
         }
         ORDER.append(jid)
     Q.put(jid)
+    threading.Thread(target=save_state, daemon=True).start()
     return jid
 
 
@@ -80,34 +164,12 @@ def snapshot(jid=None):
 
 def text_to_image(prompt):
     from gradio_client import Client
-    c = Client(IMAGE_SPACE, verbose=False, token=HF_TOKEN or None)
-    out = c.predict(prompt=prompt, seed=0, randomize_seed=True, width=768, height=1344,
-                    num_inference_steps=4, api_name="/infer")
-    p = out[0] if isinstance(out, (list, tuple)) else out
-    if isinstance(p, dict):
-        p = p.get("path") or p.get("url")
-    return p
-
-
-def image_to_video(img, prompt, w, h, duration):
-    from gradio_client import Client, handle_file
     last = None
-    for sid in SPACES:
+    for tok in ([HF_TOKEN, None] if HF_TOKEN else [None]):
         try:
-            c = Client(sid, verbose=False, token=HF_TOKEN or None)
-            info = c.view_api(print_info=False, return_format="dict")
-            params = {p.get("parameter_name")
-                      for p in info["named_endpoints"]["/generate_video"]["parameters"]}
-            kw = {"input_image": handle_file(img), "prompt": prompt, "negative_prompt": NEGATIVE,
-                  "duration_seconds": float(duration), "steps": 6, "seed": 42, "randomize_seed": True}
-            if "height" in params:
-                kw.update(height=float(h), width=float(w))
-            if "guidance_scale" in params:
-                kw["guidance_scale"] = 1 if "height" in params else 0
-            if "guidance_scale_2" in params:
-                kw["guidance_scale_2"] = 1
-            kw = {k: v for k, v in kw.items() if k in params or k == "input_image"}
-            out = c.predict(api_name="/generate_video", **kw)
+            c = Client(IMAGE_SPACE, verbose=False, token=tok)
+            out = c.predict(prompt=prompt, seed=0, randomize_seed=True, width=768, height=1344,
+                            num_inference_steps=4, api_name="/infer")
             p = out[0] if isinstance(out, (list, tuple)) else out
             if isinstance(p, dict):
                 p = p.get("path") or p.get("url")
@@ -115,8 +177,46 @@ def image_to_video(img, prompt, w, h, duration):
                 return p
         except Exception as e:
             last = e
-            if "quota" in str(e).lower():
-                raise RuntimeError("QUOTA " + str(e)[:200])
+    raise RuntimeError(str(last)[:300])
+
+
+def image_to_video(img, prompt, w, h, duration):
+    """يحاول بالتوكن الأول، ولو الحصة خلصت يجرّب من غير توكن (حصة الزوّار المجانية)."""
+    from gradio_client import Client, handle_file
+    toks = [HF_TOKEN or None]
+    if HF_TOKEN:
+        toks.append(None)
+    last = None
+    quota_hit = False
+    for tok in toks:
+        for sid in SPACES:
+            try:
+                c = Client(sid, verbose=False, token=tok)
+                info = c.view_api(print_info=False, return_format="dict")
+                params = {p.get("parameter_name")
+                          for p in info["named_endpoints"]["/generate_video"]["parameters"]}
+                kw = {"input_image": handle_file(img), "prompt": prompt, "negative_prompt": NEGATIVE,
+                      "duration_seconds": float(duration), "steps": 6, "seed": 42, "randomize_seed": True}
+                if "height" in params:
+                    kw.update(height=float(h), width=float(w))
+                if "guidance_scale" in params:
+                    kw["guidance_scale"] = 1 if "height" in params else 0
+                if "guidance_scale_2" in params:
+                    kw["guidance_scale_2"] = 1
+                kw = {k: v for k, v in kw.items() if k in params or k == "input_image"}
+                out = c.predict(api_name="/generate_video", **kw)
+                p = out[0] if isinstance(out, (list, tuple)) else out
+                if isinstance(p, dict):
+                    p = p.get("path") or p.get("url")
+                if p and os.path.exists(p):
+                    return p
+            except Exception as e:
+                last = e
+                if "quota" in str(e).lower():
+                    quota_hit = True
+                    continue
+    if quota_hit:
+        raise RuntimeError("QUOTA " + str(last)[:200])
     raise RuntimeError(str(last)[:300])
 
 
@@ -136,15 +236,19 @@ def worker():
             dst = os.path.join(OUT, f"{jid}.mp4")
             shutil.copy(raw, dst)
             upd(jid, status="done", file=f"/files/{jid}.mp4", seconds=round(time.time() - t0, 1))
+            save_clip(jid, dst)
+            save_state()
         except Exception as e:
             msg = str(e)
             if msg.startswith("QUOTA"):
                 upd(jid, status="waiting_gpu", error="الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع")
+                save_state()
                 time.sleep(600)
                 upd(jid, status="queued", error=None)
                 Q.put(jid)
             else:
                 upd(jid, status="error", error=msg[:300])
+                save_state()
         finally:
             Q.task_done()
 
@@ -267,7 +371,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/health":
-            return self._json(200, {"ok": True, "hf_token": bool(HF_TOKEN), "jobs": len(ORDER)})
+            return self._json(200, {"ok": True, "hf_token": bool(HF_TOKEN), "persistent": bool(GH_TOKEN and GH_REPO),
+             "jobs": len(ORDER), "repo": GH_REPO})
         if path == "/":
             return self._send(200, UI, "text/html; charset=utf-8")
         if path == "/jobs":
@@ -283,6 +388,13 @@ class H(BaseHTTPRequestHandler):
             if os.path.exists(fp):
                 with open(fp, "rb") as f:
                     return self._send(200, f.read(), "video/mp4")
+            jid = os.path.splitext(os.path.basename(name))[0]
+            data, _ = gh_get(f"{CLIP_DIR}/{jid}.mp4")
+            if data:
+                os.makedirs(OUT, exist_ok=True)
+                with open(fp, "wb") as f:
+                    f.write(data)
+                return self._send(200, data, "video/mp4")
             return self._json(404, {"error": "not found"})
         return self._json(404, {"error": "not found"})
 
@@ -329,6 +441,10 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "8080"))
+    try:
+        load_state()
+    except Exception as e:
+        print("load_state failed:", e, flush=True)
     srv = ThreadingHTTPServer(("0.0.0.0", port), H)
     print(f"listening on :{port} hf_token={bool(HF_TOKEN)}", flush=True)
     srv.serve_forever()

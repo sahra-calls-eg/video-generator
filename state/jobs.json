@@ -8,11 +8,11 @@
    "size": "مربع (512×512)",
    "w": 512,
    "h": 512,
-   "status": "queued",
+   "status": "done",
    "created": "2026-12-07 19:49:38",
-   "file": null,
+   "file": "/files/be055a5b.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 25.7
   }
  ]
 }

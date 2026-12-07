@@ -27,6 +27,20 @@
    "file": null,
    "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
    "seconds": null
+  },
+  {
+   "id": "2c13c2fd",
+   "prompt": "Her hand holding the spoon spreads thick pure white cream over a thin golden cake layer, spoon moving in a circle, cream smoothing outward. Locked static camera, no zoom, photorealistic.",
+   "image": "/opt/render/project/src/inputs/ad5fbf3e.png",
+   "duration": 2.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "queued",
+   "created": "2026-12-07 17:56:05",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

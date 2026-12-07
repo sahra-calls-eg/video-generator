@@ -1,0 +1,18 @@
+{
+ "jobs": [
+  {
+   "id": "be055a5b",
+   "prompt": "test persistence job",
+   "image": "/downloads/office-generator/render/inputs/3d66ccd8.png",
+   "duration": 2.0,
+   "size": "مربع (512×512)",
+   "w": 512,
+   "h": 512,
+   "status": "queued",
+   "created": "2026-12-07 19:49:38",
+   "file": null,
+   "error": null,
+   "seconds": null
+  }
+ ]
+}

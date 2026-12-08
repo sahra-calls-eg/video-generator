@@ -55,6 +55,20 @@
    "file": "/files/95ea6a19.mp4",
    "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
    "seconds": 81.7
+  },
+  {
+   "id": "fef32586",
+   "prompt": "Wide shot: a young woman in a linen apron walks into a bright sunlit kitchen and steps toward the counter, soft window light, natural steady motion, photorealistic, vertical 9:16, wide shot, keep her face in frame, camera static.",
+   "image": "/opt/render/project/src/inputs/38c304d0.png",
+   "duration": 5.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "running",
+   "created": "2026-12-08 13:03:29",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

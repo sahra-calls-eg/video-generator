@@ -83,6 +83,20 @@
    "file": "/files/fd6051f7.mp4",
    "error": null,
    "seconds": 67.2
+  },
+  {
+   "id": "c1282806",
+   "prompt": "Cinematic vertical shot inside a modern pastry shop: a glass display case filled with glossy cakes and pastries, warm rim light, slow smooth camera push-in, shallow depth of field, dark moody atmosphere, no people, no text, photorealistic.",
+   "image": null,
+   "duration": 5.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "running",
+   "created": "2026-12-08 14:17:27",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

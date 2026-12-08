@@ -50,11 +50,11 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "waiting_gpu",
+   "status": "done",
    "created": "2026-12-08 12:27:06",
-   "file": null,
+   "file": "/files/95ea6a19.mp4",
    "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
-   "seconds": null
+   "seconds": 81.7
   }
  ]
 }

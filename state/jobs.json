@@ -64,11 +64,11 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-08 13:03:29",
-   "file": null,
+   "file": "/files/fef32586.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 70.3
   }
  ]
 }

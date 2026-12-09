@@ -111,6 +111,20 @@
    "file": null,
    "error": "You have exceeded your free ZeroGPU quota (105s requested vs. 44s left). Try again in 0:01:04. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU",
    "seconds": null
+  },
+  {
+   "id": "909c66fc",
+   "prompt": "The standing commander turns his head and points his finger at the document on the table, his cloak and sleeve shifting with the movement; the seated scribe keeps writing, his hand moving across the paper. Natural body motion, hands and faces stay sharp, cinematic painted illustration, camera static, no zoom, no camera movement.",
+   "image": "/opt/render/project/src/inputs/dd48b444.jpg",
+   "duration": 5.0,
+   "size": "عرضي 16:9 (832×480)",
+   "w": 832,
+   "h": 480,
+   "status": "queued",
+   "created": "2026-12-09 13:00:59",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

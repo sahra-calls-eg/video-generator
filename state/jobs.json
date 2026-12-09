@@ -153,6 +153,20 @@
    "file": "/files/82aa3678.mp4",
    "error": null,
    "seconds": 79.1
+  },
+  {
+   "id": "45fc612f",
+   "prompt": "The man prostrating on the sand lifts his head, pushes up with both hands and rises to stand, his robe settling around him, the army and ships behind him. Natural full-body motion, cinematic painted illustration, camera static, no zoom.",
+   "image": "/opt/render/project/src/inputs/6a63aa73.jpg",
+   "duration": 5.0,
+   "size": "عرضي 16:9 (832×480)",
+   "w": 832,
+   "h": 480,
+   "status": "running",
+   "created": "2026-12-09 13:06:09",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

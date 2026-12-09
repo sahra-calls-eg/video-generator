@@ -106,10 +106,10 @@
    "size": "عرضي 16:9 (832×480)",
    "w": 832,
    "h": 480,
-   "status": "running",
+   "status": "waiting_gpu",
    "created": "2026-12-09 06:56:55",
    "file": null,
-   "error": null,
+   "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
    "seconds": null
   }
  ]

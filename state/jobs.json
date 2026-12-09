@@ -134,11 +134,11 @@
    "size": "عرضي 16:9 (832×480)",
    "w": 832,
    "h": 480,
-   "status": "queued",
+   "status": "done",
    "created": "2026-12-09 13:02:47",
-   "file": null,
+   "file": "/files/01398bca.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 71.9
   }
  ]
 }

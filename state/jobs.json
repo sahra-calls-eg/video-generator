@@ -148,11 +148,11 @@
    "size": "عرضي 16:9 (832×480)",
    "w": 832,
    "h": 480,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-09 13:04:24",
-   "file": null,
+   "file": "/files/82aa3678.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 79.1
   }
  ]
 }

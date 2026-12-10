@@ -195,6 +195,20 @@
    "file": "/files/fcefb753.mp4",
    "error": null,
    "seconds": 75.5
+  },
+  {
+   "id": "0cc3a3cb",
+   "prompt": "The hand moves the pen along the parchment, drawing the ink line, the fingers shifting naturally. Close-up hand motion, cinematic painted illustration, camera static, no zoom.",
+   "image": "/opt/render/project/src/inputs/9c1f8d3b.png",
+   "duration": 5.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "running",
+   "created": "2026-12-10 13:05:40",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

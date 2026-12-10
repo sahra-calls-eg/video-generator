@@ -176,11 +176,11 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-10 13:01:35",
-   "file": null,
+   "file": "/files/d42b7e43.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 76.3
   }
  ]
 }

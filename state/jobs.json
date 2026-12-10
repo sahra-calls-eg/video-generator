@@ -209,6 +209,20 @@
    "file": null,
    "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
    "seconds": null
+  },
+  {
+   "id": "f1058531",
+   "prompt": "flat 2D cartoon, no rotation, no 3D perspective, the mother explains gently with a warm expression, the boy listens closely, mouth stays closed the whole time, only soft breathing, blinking and a tiny natural head movement, gentle slow cinematic push in, warm golden light, soft animated feature film look, no text",
+   "image": "/opt/render/project/src/inputs/40d4e7c8.jpg",
+   "duration": 4.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "running",
+   "created": "2026-12-10 13:12:49",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

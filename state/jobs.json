@@ -190,11 +190,11 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-10 13:03:02",
-   "file": null,
+   "file": "/files/fcefb753.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 75.5
   }
  ]
 }

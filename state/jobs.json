@@ -167,6 +167,20 @@
    "file": null,
    "error": "You have exceeded your free ZeroGPU quota (105s requested vs. 23s left). Try again in 0:01:35. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU",
    "seconds": null
+  },
+  {
+   "id": "d42b7e43",
+   "prompt": "The man prostrating on the sand lifts his head, pushes up with both hands and rises to stand, his robe settling around him, the army and ships behind him. Natural full-body motion, cinematic painted illustration, camera static, no zoom.",
+   "image": "/opt/render/project/src/inputs/8bf63ae7.jpg",
+   "duration": 5.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "running",
+   "created": "2026-12-10 13:01:35",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

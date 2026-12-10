@@ -218,8 +218,22 @@
    "size": "طولي 9:16 (480×832)",
    "w": 480,
    "h": 832,
-   "status": "running",
+   "status": "waiting_gpu",
    "created": "2026-12-10 13:12:49",
+   "file": null,
+   "error": "الحصة خلصت — الطلب محفوظ وهيتنفذ لما ترجع",
+   "seconds": null
+  },
+  {
+   "id": "d134afd1",
+   "prompt": "flat 2D cartoon, no rotation, no 3D perspective, the boy laughs proudly with a big happy grin, chest puffed up, mouth stays closed the whole time, only soft breathing, blinking and a tiny natural head movement, gentle slow cinematic push in, warm golden light, soft animated feature film look, no text",
+   "image": "/opt/render/project/src/inputs/29c00a87.jpg",
+   "duration": 4.0,
+   "size": "طولي 9:16 (480×832)",
+   "w": 480,
+   "h": 832,
+   "status": "queued",
+   "created": "2026-12-10 13:12:50",
    "file": null,
    "error": null,
    "seconds": null

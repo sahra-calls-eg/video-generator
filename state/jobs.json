@@ -251,6 +251,20 @@
    "file": "/files/efedf671.mp4",
    "error": null,
    "seconds": 61.1
+  },
+  {
+   "id": "5b777fbe",
+   "prompt": "same 3D render style as the reference image, no rotation, no 3D perspective shift, gentle slow cinematic push in. The mother leans toward him a little with a calm mysterious smile, she blinks while the boy listens attentively. Keep mouths closed and faces consistent, no text, no watermark.",
+   "image": "/opt/render/project/src/inputs/b23b63bf.jpg",
+   "duration": 4.0,
+   "size": "عرضي 16:9 (832×480)",
+   "w": 832,
+   "h": 480,
+   "status": "running",
+   "created": "2026-12-11 13:12:09",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

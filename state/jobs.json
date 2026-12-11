@@ -237,6 +237,20 @@
    "file": null,
    "error": "You have exceeded your free ZeroGPU quota (105s requested vs. 24s left). Try again in 18:55:33. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU",
    "seconds": null
+  },
+  {
+   "id": "efedf671",
+   "prompt": "same 3D render style as the reference image, no rotation, no 3D perspective shift, gentle slow cinematic push in. The boy's eyes widen and his eyebrows lift with excitement, small head lift, soft breathing. Keep mouths closed and faces consistent, no text, no watermark.",
+   "image": "/opt/render/project/src/inputs/393d6322.jpg",
+   "duration": 4.0,
+   "size": "عرضي 16:9 (832×480)",
+   "w": 832,
+   "h": 480,
+   "status": "running",
+   "created": "2026-12-11 13:08:12",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }

@@ -246,11 +246,11 @@
    "size": "عرضي 16:9 (832×480)",
    "w": 832,
    "h": 480,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-11 13:08:12",
-   "file": null,
+   "file": "/files/efedf671.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 61.1
   }
  ]
 }

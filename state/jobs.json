@@ -274,11 +274,11 @@
    "size": "عرضي 16:9 (832×480)",
    "w": 832,
    "h": 480,
-   "status": "running",
+   "status": "done",
    "created": "2026-12-11 13:16:38",
-   "file": null,
+   "file": "/files/1adf4c74.mp4",
    "error": null,
-   "seconds": null
+   "seconds": 56.5
   }
  ]
 }

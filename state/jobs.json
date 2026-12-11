@@ -279,6 +279,20 @@
    "file": "/files/1adf4c74.mp4",
    "error": null,
    "seconds": 56.5
+  },
+  {
+   "id": "5e341c81",
+   "prompt": "same 3D render style as the reference image, no rotation, no 3D perspective shift, gentle slow cinematic push in. The boy scratches his head, questioning and curious. Mouth stays closed the whole time, only soft breathing, blinking and a tiny natural head movement. Warm golden light, no text, no watermark.",
+   "image": "/opt/render/project/src/inputs/a18c98a6.jpg",
+   "duration": 4.0,
+   "size": "عرضي 16:9 (832×480)",
+   "w": 832,
+   "h": 480,
+   "status": "running",
+   "created": "2026-12-11 13:19:43",
+   "file": null,
+   "error": null,
+   "seconds": null
   }
  ]
 }
